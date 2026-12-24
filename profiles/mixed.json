@@ -1,0 +1,44 @@
+{
+  "label": "Mixed Content (anime with realistic backgrounds / effects)",
+  "class": "mixed",
+  "description": "Balanced profile for 2.5D scenes, mixed plates and heavy particle or energy effects. Moderate outline treatment and stronger artifact cleanup.",
+  "restoration_scale": 0.95,
+  "detail_scale": 0.9,
+  "temporal_scale": 1.0,
+  "refine_scale": 0.7,
+  "finish_scale": 0.9,
+  "stages": {
+    "restoration": {
+      "denoise": 0.42,
+      "deblock": 0.50,
+      "deband": 0.45,
+      "deblur": 0.25,
+      "chroma_fix": 0.35,
+      "texture_keep": 0.65
+    },
+    "detail": {
+      "edge_radius": 1.1,
+      "protect_flat": 0.60
+    },
+    "temporal": {
+      "flicker": 0.55,
+      "motion_aware": true,
+      "scene_cut_threshold": 0.30
+    },
+    "refinement": {
+      "outline": 0.35,
+      "flat_protect": 0.60,
+      "skin_protect": 0.55,
+      "highlight_protect": 0.60
+    },
+    "finishing": {
+      "sharpen": 0.45,
+      "contrast": 0.18,
+      "grade": 0.10,
+      "grain": 0.05,
+      "shadow_lift": 0.18,
+      "highlight_rolloff": 0.40,
+      "saturation": 0.06
+    }
+  }
+}

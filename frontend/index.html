@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARKIES AVEE V1 — Video Enhancement Engine</title>
+<link rel="stylesheet" href="/static/style.css?v=1.0.0">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">AG</div>
+    <div>
+      <h1>ARKIES · AVEE <span class="ver">V1</span></h1>
+      <p>Video Enhancement Engine · Adrishya Agni production pipeline</p>
+    </div>
+  </div>
+  <div class="syschips" id="sysChips"><span class="chip">Connecting…</span></div>
+</header>
+
+<main class="layout">
+  <!-- ================= LEFT: INPUT + SETTINGS ================= -->
+  <section class="col left">
+    <div class="card">
+      <h2>1 · Import</h2>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept="video/*" hidden>
+        <div class="dz-icon">⤓</div>
+        <div class="dz-title">Drop a video here or tap to choose</div>
+        <div class="dz-sub">MP4 · MOV · MKV · WebM — processed locally, no cloud upload</div>
+      </div>
+      <div id="inputInfo" class="input-info hidden"></div>
+      <div class="row gap">
+        <button class="btn" id="btnAnalyze" disabled>Analyze video</button>
+        <button class="btn ghost" id="btnClear" disabled>Clear</button>
+      </div>
+      <div id="analysisBox" class="analysis hidden"></div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Enhancement settings</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span>Enhancement level</span>
+          <select id="mode"></select>
+        </label>
+        <label class="field">
+          <span>Output resolution</span>
+          <select id="res"></select>
+        </label>
+        <label class="field">
+          <span>Content profile</span>
+          <select id="profile">
+            <option value="auto">Auto-detect (recommended)</option>
+            <option value="arkies_anime">ARKIES Anime (cel / 2.5D / 3D cel)</option>
+            <option value="anime_general">General Anime / 2D</option>
+            <option value="realistic">Realistic video</option>
+            <option value="mixed">Mixed content</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Output frame rate</span>
+          <select id="fps"></select>
+        </label>
+        <div class="field span2 hidden" id="customResRow">
+          <span>Custom size (even numbers)</span>
+          <div class="row gap">
+            <input type="number" id="customW" min="64" max="7680" step="2" value="1920" placeholder="Width">
+            <span class="times">×</span>
+            <input type="number" id="customH" min="64" max="4320" step="2" value="1080" placeholder="Height">
+          </div>
+        </div>
+      </div>
+      <div id="modeSummary" class="hint"></div>
+
+      <div class="sliders" id="sliders"></div>
+
+      <details class="adv">
+        <summary>Advanced settings</summary>
+        <div class="form-grid">
+          <label class="field">
+            <span>Processing device</span>
+            <select id="device">
+              <option value="auto">Auto</option>
+              <option value="cpu">CPU</option>
+              <option value="cuda">NVIDIA GPU (CUDA)</option>
+              <option value="mps">Apple GPU (MPS)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Content class override</span>
+            <select id="contentClass">
+              <option value="auto">Auto-detect</option>
+              <option value="anime">Anime</option>
+              <option value="cel">Cel animation</option>
+              <option value="realistic">Realistic</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>SR tile size (0 = auto)</span>
+            <input type="number" id="tileSize" min="0" max="1024" step="32" value="0">
+          </label>
+          <label class="field">
+            <span>Segment length (frames, 0 = auto)</span>
+            <input type="number" id="segmentFrames" min="0" max="240" step="1" value="0">
+          </label>
+          <label class="field">
+            <span>Codec</span>
+            <select id="codec">
+              <option value="h264">H.264 (compatible)</option>
+              <option value="h265">H.265 / HEVC</option>
+              <option value="av1">AV1</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>CRF quality (lower = better)</span>
+            <input type="number" id="crf" min="8" max="32" step="1" value="16">
+          </label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="chkInterp"> Enable RIFE interpolation to selected FPS</label>
+          <label><input type="checkbox" id="chkSubProtect" checked> Protect burned-in subtitle region</label>
+          <label><input type="checkbox" id="chkAudio" checked> Preserve audio streams</label>
+          <label><input type="checkbox" id="chkSubs" checked> Preserve subtitle streams</label>
+          <label><input type="checkbox" id="chkAnime4k"> Use external Anime4KCPP backend</label>
+          <label><input type="checkbox" id="chkTemporal" checked> Temporal consistency stage</label>
+          <label><input type="checkbox" id="chkRestoration" checked> Restoration stage</label>
+          <label><input type="checkbox" id="chkRefinement" checked> Anime refinement stage</label>
+          <label><input type="checkbox" id="chkFinishing" checked> Cinematic finishing stage</label>
+          <label><input type="checkbox" id="chkQc" checked> Automatic quality control with retries</label>
+        </div>
+        <label class="field">
+          <span>Extra subtitle files (.srt / .ass / .vtt, Telugu UTF-8 supported)</span>
+          <input type="file" id="subFiles" accept=".srt,.ass,.vtt,.ssa" multiple>
+        </label>
+        <div class="hint">Extra subtitle files are added as soft subtitle tracks with language code <code id="subLangLabel">te</code> (Telugu).</div>
+      </details>
+
+      <div class="row gap start-row">
+        <button class="btn primary" id="btnStart" disabled>Start enhancement</button>
+        <button class="btn ghost" id="btnResetSettings">Reset to mode defaults</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RIGHT: PREVIEW + QUEUE ================= -->
+  <section class="col right">
+    <div class="card">
+      <div class="card-head">
+        <h2>3 · Before &amp; after</h2>
+        <div class="preview-job" id="previewJobLabel">No completed job selected</div>
+      </div>
+      <div class="tabs" id="previewTabs">
+        <button class="tab active" data-tab="slider">Slider compare</button>
+        <button class="tab" data-tab="sync">Synchronized videos</button>
+        <button class="tab" data-tab="cmp">Comparison video</button>
+      </div>
+
+      <div class="tabpane active" id="tab-slider">
+        <div class="compare-wrap" id="compareWrap">
+          <div class="compare-frame" id="compareFrame">
+            <img id="imgBefore" alt="Before">
+            <div class="after-clip" id="afterClip"><img id="imgAfter" alt="After"></div>
+            <div class="slider-line" id="sliderLine"><div class="slider-knob">⇔</div></div>
+            <div class="tag left">BEFORE · source + bicubic</div>
+            <div class="tag right">AFTER · AVEE</div>
+            <div class="placeholder" id="comparePlaceholder">Run an enhancement to compare frames here.</div>
+          </div>
+          <input type="range" id="sliderRange" min="0" max="100" value="50" class="slider-range" disabled>
+          <div class="row gap between">
+            <div class="row gap">
+              <label class="small">Preview time <input type="range" id="previewTime" min="0" max="100" value="25" step="1" disabled> <span id="previewTimeLabel">25%</span></label>
+            </div>
+            <button class="btn small ghost" id="btnLoadPreview" disabled>Refresh frames</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-sync">
+        <div class="sync-grid">
+          <div class="video-box">
+            <div class="tag static">BEFORE · source</div>
+            <video id="vidBefore" controls playsinline muted preload="metadata"></video>
+          </div>
+          <div class="video-box">
+            <div class="tag static right">AFTER · AVEE</div>
+            <video id="vidAfter" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <div class="hint">Both players stay synchronized when you play, pause or scrub either video.</div>
+      </div>
+
+      <div class="tabpane" id="tab-cmp">
+        <video id="vidCmp" controls playsinline preload="metadata" class="cmp-video"></video>
+        <div class="hint">Side-by-side comparison video generated with every completed job.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>4 · Processing queue</h2>
+        <button class="btn small ghost" id="btnRefreshJobs">Refresh</button>
+      </div>
+      <div id="queueList" class="queue"><div class="empty">No jobs yet. Import a video to begin.</div></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js?v=1.0.0"></script>
+</body>
+</html>

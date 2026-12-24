@@ -1,0 +1,44 @@
+{
+  "label": "General Anime / 2D Animation",
+  "class": "anime",
+  "description": "General 2D anime profile for line art on textured or noisy backgrounds. Slightly stronger cleanup than the ARKIES profile.",
+  "restoration_scale": 0.95,
+  "detail_scale": 1.0,
+  "temporal_scale": 1.0,
+  "refine_scale": 1.0,
+  "finish_scale": 0.95,
+  "stages": {
+    "restoration": {
+      "denoise": 0.38,
+      "deblock": 0.55,
+      "deband": 0.40,
+      "deblur": 0.30,
+      "chroma_fix": 0.40,
+      "texture_keep": 0.65
+    },
+    "detail": {
+      "edge_radius": 1.0,
+      "protect_flat": 0.65
+    },
+    "temporal": {
+      "flicker": 0.55,
+      "motion_aware": true,
+      "scene_cut_threshold": 0.32
+    },
+    "refinement": {
+      "outline": 0.65,
+      "flat_protect": 0.70,
+      "skin_protect": 0.55,
+      "highlight_protect": 0.50
+    },
+    "finishing": {
+      "sharpen": 0.50,
+      "contrast": 0.18,
+      "grade": 0.08,
+      "grain": 0.0,
+      "shadow_lift": 0.15,
+      "highlight_rolloff": 0.35,
+      "saturation": 0.06
+    }
+  }
+}

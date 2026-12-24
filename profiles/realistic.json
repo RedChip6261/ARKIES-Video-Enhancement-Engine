@@ -1,0 +1,44 @@
+{
+  "label": "Realistic Video",
+  "class": "realistic",
+  "description": "Live action and photorealistic content. Keeps natural grain, uses gentle denoise and restrained sharpening, and never applies cel outline treatment.",
+  "restoration_scale": 0.85,
+  "detail_scale": 0.85,
+  "temporal_scale": 0.9,
+  "refine_scale": 0.35,
+  "finish_scale": 0.95,
+  "stages": {
+    "restoration": {
+      "denoise": 0.40,
+      "deblock": 0.35,
+      "deband": 0.30,
+      "deblur": 0.20,
+      "chroma_fix": 0.30,
+      "texture_keep": 0.55
+    },
+    "detail": {
+      "edge_radius": 1.2,
+      "protect_flat": 0.45
+    },
+    "temporal": {
+      "flicker": 0.45,
+      "motion_aware": true,
+      "scene_cut_threshold": 0.30
+    },
+    "refinement": {
+      "outline": 0.10,
+      "flat_protect": 0.30,
+      "skin_protect": 0.45,
+      "highlight_protect": 0.55
+    },
+    "finishing": {
+      "sharpen": 0.40,
+      "contrast": 0.16,
+      "grade": 0.08,
+      "grain": 0.10,
+      "shadow_lift": 0.20,
+      "highlight_rolloff": 0.40,
+      "saturation": 0.05
+    }
+  }
+}

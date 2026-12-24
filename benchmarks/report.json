@@ -1,0 +1,1093 @@
+{
+ "tests": {
+  "test6": {
+   "test": "Test 6 - Interrupted processing and checkpoint recovery (SIGKILL + resume)",
+   "killed_after_seconds": 35.14,
+   "segments_completed_before_kill": [
+    "0"
+   ],
+   "checkpoint_status_after_kill": "in_progress",
+   "resume_returncode": 0,
+   "max_attempts_in_report": [
+    1
+   ],
+   "resumed_from_checkpoint": true,
+   "segments_in_final_report": [
+    0,
+    1
+   ],
+   "segment0_file_unchanged": true,
+   "resumed_count": 1,
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t6/t6_avee_1080p.mp4",
+   "output_probe": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "nb_frames": 8,
+    "duration": 0.3333,
+    "size": 1204416,
+    "bitrate": 28906012
+   },
+   "final_checks": {
+    "ok": true,
+    "failures": []
+   },
+   "status": "completed",
+   "passed": true
+  },
+  "test1": {
+   "test": "Test 1 - 540p to 1080p anime enhancement (Level 1 Fast)",
+   "input": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/t1_540p.mp4",
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t1/t1_avee_1080p.mp4",
+   "comparison_video": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t1/jobs/bench_t1/t1_540p_comparison.mp4",
+   "plan": {
+    "mode": "fast",
+    "profile": "arkies_anime",
+    "model": "realesr-animevideov3",
+    "target": {
+     "width": 1080,
+     "height": 1920,
+     "resolution": "1080p",
+     "fps": 24.0,
+     "scale_x": 2.0,
+     "scale_y": 2.0
+    },
+    "estimate_total_s": 335.9
+   },
+   "status": "completed",
+   "output_probe": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "nb_frames": 24,
+    "duration": 1.0,
+    "size": 2840628,
+    "bitrate": 22725024
+   },
+   "timing": {
+    "total_seconds": 289.79,
+    "assembly_seconds": 2.96,
+    "processing_seconds": 278.41,
+    "seconds_per_output_frame": 11.601,
+    "output_fps_mean": 0.0862,
+    "seconds_per_source_frame": 11.601,
+    "stage_seconds": {
+     "restoration": 2.52,
+     "sr": 254.28,
+     "temporal": 6.71,
+     "refinement": 4.52,
+     "finishing": 8.89,
+     "interpolation": 0.0,
+     "decode": 0.16,
+     "qa": 1.15,
+     "encode": 0.19,
+     "assemble": 2.96
+    },
+    "stage_share": {
+     "restoration": 0.0091,
+     "sr": 0.9133,
+     "temporal": 0.0241,
+     "refinement": 0.0162,
+     "finishing": 0.0319,
+     "interpolation": 0.0,
+     "decode": 0.0006,
+     "qa": 0.0041,
+     "encode": 0.0007
+    },
+    "segments": 1,
+    "source_frames": 24,
+    "output_frames": 24,
+    "interpolation": {
+     "enabled": false,
+     "model": "rife49",
+     "src_fps": 24.0,
+     "target_fps": 24.0,
+     "ratio": 1.0
+    }
+   },
+   "memory": {
+    "peak_rss_mb": 1480.7,
+    "peak_vram_mb": 0.0,
+    "system_ram_mb": 4096,
+    "final": {
+     "rss_mb": 1036.8,
+     "vram_mb": 0.0,
+     "system_available_mb": 2420.6,
+     "system_percent": 40.9
+    }
+   },
+   "qa_summary": {
+    "segments": 1,
+    "segments_passed": 1,
+    "flags": [],
+    "retries_used": 0,
+    "resumed": false
+   },
+   "final_checks": {
+    "ok": true,
+    "failures": []
+   },
+   "estimate_vs_actual": {
+    "estimated_s": 335.9,
+    "actual_processing_s": 278.41,
+    "ratio": 0.83
+   },
+   "metrics": {
+    "frames_evaluated": 24,
+    "label": "540p x2 -> 1080p",
+    "avee": {
+     "psnr_db": 31.324,
+     "ssim": 0.9347,
+     "lpips": 0.0834,
+     "sharpness_laplacian_var": 370.3,
+     "temporal_flicker_static": 0.6386,
+     "temporal_delta_error": 3.1
+    },
+    "bicubic": {
+     "psnr_db": 33.196,
+     "ssim": 0.9415,
+     "lpips": 0.0882,
+     "sharpness_laplacian_var": 61.9,
+     "temporal_flicker_static": 0.4853,
+     "temporal_delta_error": 2.1464
+    },
+    "lanczos": {
+     "psnr_db": 33.328,
+     "ssim": 0.941,
+     "lpips": 0.085,
+     "sharpness_laplacian_var": 63.6,
+     "temporal_flicker_static": 0.5212,
+     "temporal_delta_error": 2.1171
+    }
+   }
+  },
+  "test2": {
+   "test": "Test 2 - 720p to 1080p anime enhancement (Level 2 Balanced)",
+   "input": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/t2_720p.mp4",
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t2/t2_avee_1080p.mp4",
+   "status": "completed",
+   "output_probe": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "nb_frames": 8,
+    "duration": 0.3333,
+    "size": 1183914,
+    "bitrate": 28413964
+   },
+   "comparison_video": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t2/jobs/bench_t2/t2_720p_comparison.mp4",
+   "plan": {
+    "mode": "balanced",
+    "profile": "arkies_anime",
+    "model": "realesr-animevideov3",
+    "target": {
+     "width": 1080,
+     "height": 1920,
+     "resolution": "1080p",
+     "fps": 24.0,
+     "scale_x": 1.5,
+     "scale_y": 1.5
+    }
+   },
+   "timing": {
+    "total_seconds": 145.23,
+    "assembly_seconds": 1.39,
+    "processing_seconds": 140.45,
+    "seconds_per_output_frame": 17.556,
+    "output_fps_mean": 0.057,
+    "seconds_per_source_frame": 17.556,
+    "stage_seconds": {
+     "restoration": 1.45,
+     "sr": 132.92,
+     "temporal": 1.63,
+     "refinement": 1.22,
+     "finishing": 2.58,
+     "interpolation": 0.0,
+     "decode": 0.21,
+     "qa": 0.37,
+     "encode": 0.06,
+     "assemble": 1.39
+    },
+    "stage_share": {
+     "restoration": 0.0103,
+     "sr": 0.9464,
+     "temporal": 0.0116,
+     "refinement": 0.0087,
+     "finishing": 0.0184,
+     "interpolation": 0.0,
+     "decode": 0.0015,
+     "qa": 0.0026,
+     "encode": 0.0004
+    },
+    "segments": 1,
+    "source_frames": 8,
+    "output_frames": 8,
+    "interpolation": {
+     "enabled": false,
+     "model": "rife49",
+     "src_fps": 24.0,
+     "target_fps": 24.0,
+     "ratio": 1.0
+    }
+   },
+   "memory": {
+    "peak_rss_mb": 2006.0,
+    "peak_vram_mb": 0.0,
+    "system_ram_mb": 4096,
+    "final": {
+     "rss_mb": 1612.2,
+     "vram_mb": 0.0,
+     "system_available_mb": 2167.6,
+     "system_percent": 47.1
+    }
+   },
+   "qa_summary": {
+    "segments": 1,
+    "segments_passed": 1,
+    "flags": [],
+    "retries_used": 0,
+    "resumed": false
+   },
+   "metrics": {
+    "frames_evaluated": 8,
+    "label": "720p x1.5 -> 1080p",
+    "avee": {
+     "psnr_db": 31.368,
+     "ssim": 0.9414,
+     "lpips": 0.0665,
+     "sharpness_laplacian_var": 586.2,
+     "temporal_flicker_static": 0.6458,
+     "temporal_delta_error": 3.0505
+    },
+    "bicubic": {
+     "psnr_db": 35.025,
+     "ssim": 0.9565,
+     "lpips": 0.0345,
+     "sharpness_laplacian_var": 124.3,
+     "temporal_flicker_static": 0.5248,
+     "temporal_delta_error": 1.7733
+    },
+    "lanczos": {
+     "psnr_db": 35.097,
+     "ssim": 0.9555,
+     "lpips": 0.0329,
+     "sharpness_laplacian_var": 133.7,
+     "temporal_flicker_static": 0.5483,
+     "temporal_delta_error": 1.7555
+    }
+   }
+  },
+  "test3": {
+   "test": "Test 3 - 480p heavily compressed restoration (Level 3 Ultra Detail)",
+   "input": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/t3_480p_compressed.mp4",
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t3/t3_avee_1080p.mp4",
+   "status": "completed",
+   "output_probe": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "nb_frames": 8,
+    "duration": 0.3333,
+    "size": 889084,
+    "bitrate": 21338037
+   },
+   "input_quality": {
+    "blockiness": 0.2265,
+    "noise": 0.0824,
+    "banding": 0.587,
+    "blur": 0.0,
+    "sharpness": 440.01,
+    "edge_strength": 476.71,
+    "compression": 0.2482,
+    "compression_label": "medium"
+   },
+   "comparison_video": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t3/jobs/bench_t3/t3_480p_compressed_comparison.mp4",
+   "plan": {
+    "mode": "ultra",
+    "profile": "arkies_anime",
+    "model": "realesr-animevideov3",
+    "target": {
+     "width": 1080,
+     "height": 1920,
+     "resolution": "1080p",
+     "fps": 24.0,
+     "scale_x": 2.25,
+     "scale_y": 2.2482
+    },
+    "stages": {
+     "denoise": 0.216,
+     "deblock": 0.396,
+     "deband": 0.324,
+     "deblur": 0.18,
+     "chroma_fix": 0.252,
+     "texture_keep": 0.8
+    }
+   },
+   "timing": {
+    "total_seconds": 57.7,
+    "assembly_seconds": 1.2,
+    "processing_seconds": 54.54,
+    "seconds_per_output_frame": 6.817,
+    "output_fps_mean": 0.1467,
+    "seconds_per_source_frame": 6.817,
+    "stage_seconds": {
+     "restoration": 0.65,
+     "sr": 48.04,
+     "temporal": 1.56,
+     "refinement": 1.25,
+     "finishing": 2.56,
+     "interpolation": 0.0,
+     "decode": 0.08,
+     "qa": 0.34,
+     "encode": 0.07,
+     "assemble": 1.2
+    },
+    "stage_share": {
+     "restoration": 0.0119,
+     "sr": 0.8809,
+     "temporal": 0.0286,
+     "refinement": 0.0229,
+     "finishing": 0.0469,
+     "interpolation": 0.0,
+     "decode": 0.0015,
+     "qa": 0.0062,
+     "encode": 0.0012
+    },
+    "segments": 1,
+    "source_frames": 8,
+    "output_frames": 8,
+    "interpolation": {
+     "enabled": false,
+     "model": "rife49",
+     "src_fps": 24.0,
+     "target_fps": 24.0,
+     "ratio": 1.0
+    }
+   },
+   "memory": {
+    "peak_rss_mb": 1612.2,
+    "peak_vram_mb": 0.0,
+    "system_ram_mb": 4096,
+    "final": {
+     "rss_mb": 1612.2,
+     "vram_mb": 0.0,
+     "system_available_mb": 2174.2,
+     "system_percent": 46.9
+    }
+   },
+   "qa_summary": {
+    "segments": 1,
+    "segments_passed": 1,
+    "flags": [],
+    "retries_used": 0,
+    "resumed": false
+   },
+   "metrics": {
+    "frames_evaluated": 8,
+    "label": "480p compressed -> 1080p",
+    "avee": {
+     "psnr_db": 25.252,
+     "ssim": 0.8121,
+     "lpips": 0.268,
+     "sharpness_laplacian_var": 239.1,
+     "temporal_flicker_static": 0.5169,
+     "temporal_delta_error": 6.1068
+    },
+    "bicubic": {
+     "psnr_db": 25.472,
+     "ssim": 0.7905,
+     "lpips": 0.3953,
+     "sharpness_laplacian_var": 28.2,
+     "temporal_flicker_static": 0.2937,
+     "temporal_delta_error": 5.9904
+    },
+    "lanczos": {
+     "psnr_db": 25.451,
+     "ssim": 0.7893,
+     "lpips": 0.3942,
+     "sharpness_laplacian_var": 27.6,
+     "temporal_flicker_static": 0.3089,
+     "temporal_delta_error": 5.9988
+    }
+   }
+  },
+  "test4": {
+   "test": "Test 4 - Temporal consistency during fast movement (temporal ON vs OFF)",
+   "motion_note": "Clip taken from the fast-motion window at the end of the 2 s example reference (ARKIES BENCH15 L4 1080p render, t=3.5-4.0 s; measured mean flow 6.25 px/pair at 540p).",
+   "motion_check": {
+    "mean_flow_px": 6.275,
+    "mean_flow_norm": 0.0131,
+    "fast_motion_ratio": 0.0902,
+    "p95_flow_norm": 0.027,
+    "cut_count_sampled": 0,
+    "cut_rate_per_sec": 0.0
+   },
+   "runs": {
+    "temporal_on": {
+     "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t4/t4_temporal_on.mp4",
+     "status": "completed",
+     "timing": {
+      "total_seconds": 130.48,
+      "assembly_seconds": 1.61,
+      "processing_seconds": 125.37,
+      "seconds_per_output_frame": 10.447,
+      "output_fps_mean": 0.0957,
+      "seconds_per_source_frame": 10.447,
+      "stage_seconds": {
+       "restoration": 1.14,
+       "sr": 115.37,
+       "temporal": 2.26,
+       "refinement": 1.81,
+       "finishing": 4.07,
+       "interpolation": 0.0,
+       "decode": 0.12,
+       "qa": 0.52,
+       "encode": 0.08,
+       "assemble": 1.61
+      },
+      "stage_share": {
+       "restoration": 0.0091,
+       "sr": 0.9202,
+       "temporal": 0.018,
+       "refinement": 0.0144,
+       "finishing": 0.0324,
+       "interpolation": 0.0,
+       "decode": 0.0009,
+       "qa": 0.0042,
+       "encode": 0.0006
+      },
+      "segments": 1,
+      "source_frames": 12,
+      "output_frames": 12,
+      "interpolation": {
+       "enabled": false,
+       "model": "rife49",
+       "src_fps": 24.0,
+       "target_fps": 24.0,
+       "ratio": 1.0
+      }
+     },
+     "metrics": {
+      "frames_evaluated": 12,
+      "label": "temporal_on",
+      "avee": {
+       "psnr_db": 31.338,
+       "ssim": 0.9249,
+       "lpips": 0.0767,
+       "sharpness_laplacian_var": 312.2,
+       "temporal_flicker_static": 0.8202,
+       "temporal_delta_error": 3.2324
+      },
+      "bicubic": {
+       "psnr_db": 33.608,
+       "ssim": 0.9324,
+       "lpips": 0.0718,
+       "sharpness_laplacian_var": 51.5,
+       "temporal_flicker_static": 0.6217,
+       "temporal_delta_error": 2.4187
+      },
+      "lanczos": {
+       "psnr_db": 33.722,
+       "ssim": 0.9324,
+       "lpips": 0.0688,
+       "sharpness_laplacian_var": 53.3,
+       "temporal_flicker_static": 0.6668,
+       "temporal_delta_error": 2.39
+      }
+     },
+     "temporal_summary": null
+    },
+    "temporal_off": {
+     "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t4/t4_temporal_off.mp4",
+     "status": "completed",
+     "timing": {
+      "total_seconds": 132.27,
+      "assembly_seconds": 2.11,
+      "processing_seconds": 128.15,
+      "seconds_per_output_frame": 10.679,
+      "output_fps_mean": 0.0936,
+      "seconds_per_source_frame": 10.679,
+      "stage_seconds": {
+       "restoration": 1.24,
+       "sr": 118.98,
+       "temporal": 1.03,
+       "refinement": 2.0,
+       "finishing": 4.09,
+       "interpolation": 0.0,
+       "decode": 0.14,
+       "qa": 0.56,
+       "encode": 0.11,
+       "assemble": 2.11
+      },
+      "stage_share": {
+       "restoration": 0.0097,
+       "sr": 0.9285,
+       "temporal": 0.008,
+       "refinement": 0.0156,
+       "finishing": 0.032,
+       "interpolation": 0.0,
+       "decode": 0.0011,
+       "qa": 0.0043,
+       "encode": 0.0008
+      },
+      "segments": 1,
+      "source_frames": 12,
+      "output_frames": 12,
+      "interpolation": {
+       "enabled": false,
+       "model": "rife49",
+       "src_fps": 24.0,
+       "target_fps": 24.0,
+       "ratio": 1.0
+      }
+     },
+     "metrics": {
+      "frames_evaluated": 12,
+      "label": "temporal_off",
+      "avee": {
+       "psnr_db": 31.275,
+       "ssim": 0.9246,
+       "lpips": 0.0776,
+       "sharpness_laplacian_var": 324.7,
+       "temporal_flicker_static": 0.8284,
+       "temporal_delta_error": 3.2681
+      },
+      "bicubic": {
+       "psnr_db": 33.608,
+       "ssim": 0.9324,
+       "lpips": 0.0718,
+       "sharpness_laplacian_var": 51.5,
+       "temporal_flicker_static": 0.6217,
+       "temporal_delta_error": 2.4187
+      },
+      "lanczos": {
+       "psnr_db": 33.722,
+       "ssim": 0.9324,
+       "lpips": 0.0688,
+       "sharpness_laplacian_var": 53.3,
+       "temporal_flicker_static": 0.6668,
+       "temporal_delta_error": 2.39
+      }
+     },
+     "temporal_summary": null
+    }
+   },
+   "delta_temporal_on_minus_off": {
+    "flicker_static": -0.0082,
+    "temporal_delta_error": -0.0357,
+    "psnr_db": 0.063
+   }
+  },
+  "test5": {
+   "test": "Test 5 - Telugu audio and subtitle preservation",
+   "input": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/t5_360p_telugu.mp4",
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t5/t5_avee_1080p_telugu.mp4",
+   "status": "completed",
+   "subtitle_file_used": {
+    "path": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/t5_telugu_clip.srt",
+    "cues": 1,
+    "source": "/workspace/chats/d24478a9e124cb0c586e5590/examples/subtitles/E001_telugu.srt",
+    "cue_text": "1\n00:00:00,104 --> 00:00:01,000\n\u0c05\u0c02\u0c26\u0c30\u0c3f \u0c2e\u0c41\u0c02\u0c26\u0c41 \u0c07\u0c02\u0c15\u0c4b\u0c38\u0c3e\u0c30\u0c3f \u0c2a\u0c4d\u0c30\u0c2f\u0c24\u0c4d\u0c28\u0c3f\u0c38\u0c4d\u0c24\u0c3e.\n"
+   },
+   "audio_subtitles": {
+    "input_video": {
+     "width": 360,
+     "height": 640
+    },
+    "output_video": {
+     "width": 1080,
+     "height": 1920,
+     "codec": "h264",
+     "fps": "24/1",
+     "nb_frames": "12",
+     "pix_fmt": "yuv420p"
+    },
+    "checks": {
+     "audio_present": true,
+     "audio_codec_preserved": true,
+     "audio_channels_preserved": true,
+     "audio_sample_rate_preserved": true,
+     "audio_duration_delta_s": 0.0,
+     "av_duration_delta_s": 0.0,
+     "video_duration_delta_s": 0.0,
+     "audio_sync_ok": true,
+     "audio_start_time_delta_s": 0.0,
+     "subtitle_streams_in": 0,
+     "subtitle_streams_out": 1,
+     "expected_soft_subtitles": 1,
+     "soft_subtitles_ok": true
+    },
+    "passed": true
+   },
+   "burned_in_subtitle_edge_ratio": [
+    1.03
+   ],
+   "qa_summary": {
+    "segments": 1,
+    "segments_passed": 1,
+    "flags": [],
+    "retries_used": 0,
+    "resumed": false
+   },
+   "timing": {
+    "total_seconds": 82.46,
+    "assembly_seconds": 1.57,
+    "processing_seconds": 79.05,
+    "seconds_per_output_frame": 6.588,
+    "output_fps_mean": 0.1518,
+    "seconds_per_source_frame": 6.588,
+    "stage_seconds": {
+     "restoration": 0.61,
+     "sr": 67.47,
+     "temporal": 3.54,
+     "refinement": 2.29,
+     "finishing": 4.36,
+     "interpolation": 0.0,
+     "decode": 0.09,
+     "qa": 0.58,
+     "encode": 0.1,
+     "assemble": 1.57
+    },
+    "stage_share": {
+     "restoration": 0.0078,
+     "sr": 0.8535,
+     "temporal": 0.0448,
+     "refinement": 0.029,
+     "finishing": 0.0552,
+     "interpolation": 0.0,
+     "decode": 0.0011,
+     "qa": 0.0073,
+     "encode": 0.0012
+    },
+    "segments": 1,
+    "source_frames": 12,
+    "output_frames": 12,
+    "interpolation": {
+     "enabled": false,
+     "model": "rife49",
+     "src_fps": 24.0,
+     "target_fps": 24.0,
+     "ratio": 1.0
+    }
+   }
+  },
+  "test7": {
+   "test": "Test 7 - Low-memory processing (adaptive tile sizes)",
+   "runs": {
+    "tile_96": {
+     "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t7/t7_tile96.mp4",
+     "status": "completed",
+     "peak_rss_mb": 1073.3,
+     "timing": {
+      "total_seconds": 32.03,
+      "assembly_seconds": 1.04,
+      "processing_seconds": 30.29,
+      "seconds_per_output_frame": 7.574,
+      "output_fps_mean": 0.132,
+      "seconds_per_source_frame": 7.574,
+      "stage_seconds": {
+       "restoration": 0.2,
+       "sr": 29.26,
+       "temporal": 0.51,
+       "refinement": 0.0,
+       "finishing": 0.0,
+       "interpolation": 0.0,
+       "decode": 0.08,
+       "qa": 0.19,
+       "encode": 0.04,
+       "assemble": 1.04
+      },
+      "stage_share": {
+       "restoration": 0.0065,
+       "sr": 0.9659,
+       "temporal": 0.0169,
+       "refinement": 0.0,
+       "finishing": 0.0,
+       "interpolation": 0.0,
+       "decode": 0.0027,
+       "qa": 0.0064,
+       "encode": 0.0015
+      },
+      "segments": 1,
+      "source_frames": 4,
+      "output_frames": 4,
+      "interpolation": {
+       "enabled": false,
+       "model": "rife49",
+       "src_fps": 24.0,
+       "target_fps": 24.0,
+       "ratio": 1.0
+      }
+     },
+     "final_checks": {
+      "ok": true,
+      "failures": []
+     }
+    },
+    "tile_256": {
+     "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t7/t7_tile256.mp4",
+     "status": "completed",
+     "peak_rss_mb": 1093.2,
+     "timing": {
+      "total_seconds": 36.95,
+      "assembly_seconds": 1.15,
+      "processing_seconds": 35.09,
+      "seconds_per_output_frame": 8.773,
+      "output_fps_mean": 0.114,
+      "seconds_per_source_frame": 8.773,
+      "stage_seconds": {
+       "restoration": 0.23,
+       "sr": 34.06,
+       "temporal": 0.48,
+       "refinement": 0.0,
+       "finishing": 0.0,
+       "interpolation": 0.0,
+       "decode": 0.09,
+       "qa": 0.18,
+       "encode": 0.05,
+       "assemble": 1.15
+      },
+      "stage_share": {
+       "restoration": 0.0065,
+       "sr": 0.9705,
+       "temporal": 0.0138,
+       "refinement": 0.0,
+       "finishing": 0.0,
+       "interpolation": 0.0,
+       "decode": 0.0026,
+       "qa": 0.0051,
+       "encode": 0.0016
+      },
+      "segments": 1,
+      "source_frames": 4,
+      "output_frames": 4,
+      "interpolation": {
+       "enabled": false,
+       "model": "rife49",
+       "src_fps": 24.0,
+       "target_fps": 24.0,
+       "ratio": 1.0
+      }
+     },
+     "final_checks": {
+      "ok": true,
+      "failures": []
+     }
+    }
+   },
+   "system_ram_mb": 4096
+  },
+  "test8": {
+   "test": "Test 8 - 4K output (Level 4 Cinematic 4K, 720p to 2160p)",
+   "input": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/t8_720p.mp4",
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/t8/t8_avee_4k.mp4",
+   "status": "completed",
+   "plan": {
+    "mode": "cinematic4k",
+    "profile": "arkies_anime",
+    "model": "realesr-animevideov3",
+    "passes": 1,
+    "target": {
+     "width": 2160,
+     "height": 3840,
+     "resolution": "4K",
+     "fps": 24.0,
+     "scale_x": 3.0,
+     "scale_y": 3.0
+    },
+    "tile": 192
+   },
+   "output_probe": {
+    "width": 2160,
+    "height": 3840,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "nb_frames": 2,
+    "duration": 0.0833,
+    "size": 668173,
+    "bitrate": 64144864
+   },
+   "timing": {
+    "total_seconds": 53.47,
+    "assembly_seconds": 1.74,
+    "processing_seconds": 49.94,
+    "seconds_per_output_frame": 24.971,
+    "output_fps_mean": 0.04,
+    "seconds_per_source_frame": 24.971,
+    "stage_seconds": {
+     "restoration": 0.52,
+     "sr": 38.27,
+     "temporal": 2.37,
+     "refinement": 2.86,
+     "finishing": 5.51,
+     "interpolation": 0.0,
+     "decode": 0.13,
+     "qa": 0.22,
+     "encode": 0.06,
+     "assemble": 1.74
+    },
+    "stage_share": {
+     "restoration": 0.0104,
+     "sr": 0.7664,
+     "temporal": 0.0474,
+     "refinement": 0.0573,
+     "finishing": 0.1104,
+     "interpolation": 0.0,
+     "decode": 0.0026,
+     "qa": 0.0044,
+     "encode": 0.0012
+    },
+    "segments": 1,
+    "source_frames": 2,
+    "output_frames": 2,
+    "interpolation": {
+     "enabled": false,
+     "model": "rife49",
+     "src_fps": 24.0,
+     "target_fps": 24.0,
+     "ratio": 1.0
+    }
+   },
+   "memory": {
+    "peak_rss_mb": 2288.1,
+    "peak_vram_mb": 0.0,
+    "system_ram_mb": 4096,
+    "final": {
+     "rss_mb": 1033.1,
+     "vram_mb": 0.0,
+     "system_available_mb": 2758.5,
+     "system_percent": 32.7
+    }
+   },
+   "qa_summary": {
+    "segments": 1,
+    "segments_passed": 1,
+    "flags": [],
+    "retries_used": 0,
+    "resumed": false
+   },
+   "final_checks": {
+    "ok": true,
+    "failures": []
+   },
+   "note": "No native 4K reference exists for this ARKIES material, so PSNR/SSIM vs a native 4K render are not reported."
+  },
+  "interp": {
+   "test": "Extra - RIFE frame interpolation (24 fps to 48 fps)",
+   "input": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/assets/tx_540p_24fps.mp4",
+   "output": "/workspace/chats/d24478a9e124cb0c586e5590/benchmarks/results/tx/tx_avee_1080p_48fps.mp4",
+   "status": "completed",
+   "interpolation": {
+    "enabled": true,
+    "model": "rife49",
+    "src_fps": 24.0,
+    "target_fps": 48.0,
+    "ratio": 2.0
+   },
+   "output_probe": {
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "48/1",
+    "nb_frames": 8,
+    "duration": 0.1667,
+    "size": 373467,
+    "bitrate": 17926380
+   },
+   "audio_subtitles": {
+    "input_video": {
+     "width": 540,
+     "height": 960
+    },
+    "output_video": {
+     "width": 1080,
+     "height": 1920,
+     "codec": "h264",
+     "fps": "48/1",
+     "nb_frames": "8",
+     "pix_fmt": "yuv420p"
+    },
+    "checks": {
+     "audio_present": true,
+     "audio_codec_preserved": true,
+     "audio_channels_preserved": true,
+     "audio_sample_rate_preserved": true,
+     "audio_duration_delta_s": 0.0,
+     "av_duration_delta_s": 0.012,
+     "video_duration_delta_s": 0.0,
+     "audio_sync_ok": true,
+     "audio_start_time_delta_s": 0.0,
+     "subtitle_streams_in": 0,
+     "subtitle_streams_out": 0,
+     "expected_soft_subtitles": 0,
+     "soft_subtitles_ok": true
+    },
+    "passed": true
+   },
+   "timing": {
+    "total_seconds": 273.94,
+    "assembly_seconds": 1.17,
+    "processing_seconds": 269.59,
+    "seconds_per_output_frame": 33.699,
+    "output_fps_mean": 0.0297,
+    "seconds_per_source_frame": 67.398,
+    "stage_seconds": {
+     "restoration": 1.47,
+     "sr": 136.05,
+     "temporal": 3.47,
+     "refinement": 2.75,
+     "finishing": 5.52,
+     "interpolation": 118.57,
+     "decode": 0.32,
+     "qa": 1.21,
+     "encode": 0.24,
+     "assemble": 1.17
+    },
+    "stage_share": {
+     "restoration": 0.0054,
+     "sr": 0.5047,
+     "temporal": 0.0129,
+     "refinement": 0.0102,
+     "finishing": 0.0205,
+     "interpolation": 0.4398,
+     "decode": 0.0012,
+     "qa": 0.0045,
+     "encode": 0.0009
+    },
+    "segments": 1,
+    "source_frames": 4,
+    "output_frames": 8,
+    "interpolation": {
+     "enabled": true,
+     "model": "rife49",
+     "src_fps": 24.0,
+     "target_fps": 48.0,
+     "ratio": 2.0
+    }
+   },
+   "final_checks": {
+    "ok": true,
+    "failures": []
+   }
+  }
+ },
+ "generated": "2026-12-24 06:58:50",
+ "micro": {
+  "sr_models": {
+   "realesr-animevideov3": {
+    "available": true,
+    "tile": 256,
+    "tile_seconds": 1.321,
+    "us_per_input_pixel": 20.2,
+    "est_seconds_per_1080p_frame_cpu": 41.79
+   },
+   "RealESRGAN_x4plus_anime_6B": {
+    "available": true,
+    "tile": 128,
+    "tile_seconds": 2.211,
+    "us_per_input_pixel": 135.0,
+    "est_seconds_per_1080p_frame_cpu": 279.88
+   },
+   "RealESRGAN_x4plus": {
+    "available": true,
+    "tile": 64,
+    "tile_seconds": 1.571,
+    "us_per_input_pixel": 383.6,
+    "est_seconds_per_1080p_frame_cpu": 795.5
+   },
+   "RealESRGAN_x2plus": {
+    "available": true,
+    "tile": 64,
+    "tile_seconds": 0.42,
+    "us_per_input_pixel": 102.5,
+    "est_seconds_per_1080p_frame_cpu": 212.64
+   }
+  },
+  "rife": {
+   "available": true,
+   "seconds_540p_pair": 1.707,
+   "model": "rife49 (ONNX)"
+  },
+  "hardware": {
+   "platform": {
+    "system": "Linux",
+    "release": "4.19.0-gvisor",
+    "machine": "x86_64",
+    "python": "3.12.3"
+   },
+   "cpu": {
+    "name": "unknown",
+    "logical_cores": 2,
+    "physical_cores": 2
+   },
+   "ram": {
+    "total_mb": 4096,
+    "available_mb": 3054
+   },
+   "torch": {
+    "version": "2.16.0+cpu",
+    "cuda": false,
+    "mps": false,
+    "fp16": false,
+    "gpu_name": null,
+    "vram_mb": 0
+   },
+   "gpu_available_for_torch": false,
+   "best_device": "cpu",
+   "vulkan": {
+    "vulkan_loader": false,
+    "loader_paths": [],
+    "tools": {
+     "vulkaninfo": false,
+     "ac": false,
+     "Anime4KCPP": false,
+     "ac-cli": false
+    },
+    "ncnn_vulkan": false,
+    "note": "NCNN Vulkan and Anime4K GPU shaders need a Vulkan capable GPU. Not present on this host."
+   },
+   "onnxruntime": {
+    "providers": [
+     "AzureExecutionProvider",
+     "CPUExecutionProvider"
+    ]
+   },
+   "anime4k_external": false,
+   "encoders": {
+    "libx264": true,
+    "libx265": true,
+    "libsvtav1": true,
+    "h264_nvenc": true,
+    "hevc_nvenc": true,
+    "av1_nvenc": true,
+    "h264_qsv": true,
+    "hevc_qsv": true,
+    "h264_videotoolbox": false,
+    "hevc_videotoolbox": false,
+    "h264_amf": true,
+    "hevc_amf": true,
+    "aac": true
+   },
+   "recommended_encode_preset": "medium"
+  }
+ },
+ "tiling": {
+  "mean_abs_diff": 0.0,
+  "max_abs_diff": 1,
+  "seam_ratio_tiled": [
+   0.973,
+   0.858
+  ],
+  "method": "realesr-animevideov3, 192x192 input crop, 9 tiles (tile 96, overlap 16) vs single tile"
+ }
+}

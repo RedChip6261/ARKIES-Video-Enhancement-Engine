@@ -1,0 +1,15 @@
+# AVEE V1 Python dependencies (runtime).
+# PyTorch (torch, torchvision) is installed separately by the install scripts so the
+# CPU/CUDA/MPS wheel can be chosen for the host. lpips is optional (benchmark metric only).
+numpy>=1.26
+opencv-python-headless>=4.8
+pillow>=10.0
+psutil>=5.9
+scipy>=1.11
+scikit-image>=0.22
+onnxruntime>=1.16
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+requests>=2.31
+tqdm>=4.66

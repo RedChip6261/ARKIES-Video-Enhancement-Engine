@@ -1,0 +1,44 @@
+{
+  "label": "ARKIES Anime (cel-shaded, 2.5D and 3D cel animation)",
+  "class": "anime",
+  "description": "Dedicated ARKIES profile. Protects clean outlines, flat cel fills, skin tones, hair silhouettes and burned-in Telugu subtitle regions. Avoids glow, oversharpening and invented texture.",
+  "restoration_scale": 0.9,
+  "detail_scale": 1.0,
+  "temporal_scale": 1.0,
+  "refine_scale": 1.0,
+  "finish_scale": 0.9,
+  "stages": {
+    "restoration": {
+      "denoise": 0.30,
+      "deblock": 0.55,
+      "deband": 0.45,
+      "deblur": 0.25,
+      "chroma_fix": 0.35,
+      "texture_keep": 0.80
+    },
+    "detail": {
+      "edge_radius": 1.0,
+      "protect_flat": 0.80
+    },
+    "temporal": {
+      "flicker": 0.60,
+      "motion_aware": true,
+      "scene_cut_threshold": 0.32
+    },
+    "refinement": {
+      "outline": 0.55,
+      "flat_protect": 0.88,
+      "skin_protect": 0.70,
+      "highlight_protect": 0.60
+    },
+    "finishing": {
+      "sharpen": 0.42,
+      "contrast": 0.16,
+      "grade": 0.08,
+      "grain": 0.0,
+      "shadow_lift": 0.15,
+      "highlight_rolloff": 0.35,
+      "saturation": 0.05
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Runtime state
+avee_state/
+output/jobs/
+output/uploads/
+benchmarks/results/
+benchmarks/assets/
+benchmarks/run.log
+benchmarks/report.tmp
+
+# Downloaded tools and model weights (use scripts/download_models.py + install scripts)
+bin/
+models/weights/*
+models/face/*.onnx
+models/manifest.json
+
+# Test media kept small; large generated outputs are excluded
+examples/output/*.mp4
+*.log
+.DS_Store
+
+# Third-party ARKIES reference material copied for development
+reference/
+preview/
+dist/
+
+# Web UI runtime state
+output/jobs_registry.json
+output/uploads/
