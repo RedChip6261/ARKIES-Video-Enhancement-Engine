@@ -18,16 +18,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install platform 34 and build-tools 34.0.0
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      # The ubuntu-latest runner already has the Android SDK and sdkmanager on PATH.
+      - name: Accept SDK licenses and install platform 34 + build-tools 34.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          yes | sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build debug APK
         run: |
