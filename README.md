@@ -28,9 +28,13 @@ powershell -ExecutionPolicy Bypass -File scripts\install_windows.ps1   # Windows
 # 3) Enhance a video (same command again resumes an interrupted job)
 .venv/bin/python main.py enhance input.mp4 --mode fast --res 1080p -o output.mp4
 
-# 4) Start the web UI (also reachable from an Android browser on the same Wi-Fi)
+# 4) Start the web UI (also reachable from an Android phone on the same Wi-Fi)
 .venv/bin/python main.py serve --host 0.0.0.0 --port 8000
 #    then open http://<computer-ip>:8000
+
+# 5) Or use the ready-made apps (desktop launcher + Android app): see app/README.md
+bash app/desktop/avee-launcher.sh          # Linux (Windows: app\desktop\AVEE.bat, macOS: app/desktop/AVEE.command)
+#    Android APK: app/android (./gradlew assembleDebug) or Actions artifact AVEE-android-debug-apk
 ```
 
 ## Processing modes
@@ -112,8 +116,8 @@ h264|h265|av1 --crf --preset`, `--tile --overlap --threads --device cpu|cuda|mps
 ## Web interface (`frontend/`, `server.py`)
 
 FastAPI server + single-page dark UI. Start with `python main.py serve --host 0.0.0.0 --port 8000`.
-Open it from the computer or from an Android browser on the same network (it is a responsive
-web page, not a native Android app). Features: drag-and-drop import, content analysis and plan
+Open it from the computer or from an Android phone on the same network (it is a responsive
+web page; the AVEE Android app in `app/android` shows the same UI in a WebView). Features: drag-and-drop import, content analysis and plan
 display, mode/profile/resolution selectors, all strength sliders with auto defaults, hardware
 device selector, batch queue, live progress with ETA and memory, pause/resume/cancel/delete,
 synchronized before/after videos, interactive comparison slider (drag divider), comparison
@@ -194,6 +198,10 @@ no Vulkan, no Chromium/Playwright). Here is what was actually run and what was n
   with audio kept. QA flagged detail flicker on the interpolated frames; the job completed and
   kept the best verified attempt. Interpolation is off by default.
 - Web UI server endpoints and page load in a browser.
+- Desktop launcher (`app/desktop/avee_launcher.py`) on Linux without a display: starts the server,
+  waits for `/api/health`, prints the local and phone URLs, stops the server on Ctrl+C.
+- Android app (`app/android`): debug APK built with Gradle 8.7 / AGP 8.5.2 (compileSdk 34,
+  minSdk 24), verified with `aapt2 dump badging` and `apksigner verify`.
 
 **Implemented but NOT run on this host (blocker in brackets):**
 - CUDA / FP16 on GPU [no NVIDIA GPU]; Apple MPS [no macOS host]; `--device cuda|mps` paths.
@@ -214,6 +222,10 @@ no Vulkan, no Chromium/Playwright). Here is what was actually run and what was n
   others are handled by the same FFmpeg path but not run here].
 - ARKIES `render_studio.py` invocation [`--run-render` needs Playwright + Chromium, not installed
   here; AVEE's ARKIES interface was tested with a fake project on disk].
+- AVEE Android app on a real phone or emulator [no device here: install, WebView layout, file
+  picker, downloads to Movies/AVEE and the error screen are untested on hardware].
+- Windows and macOS desktop launchers [same Python launcher as Linux, but not executed on
+  Windows/macOS hosts].
 
 ## Project structure
 
@@ -224,6 +236,8 @@ interpolation.py color_grading.py anime4k.py image_ops.py
 quality_control.py scheduler.py checkpoint.py encoder.py audio.py metrics.py
 cli.py server.py arkies_integration.py
 frontend/            index.html, style.css, app.js
+app/                 desktop launchers (Windows/Linux/macOS), Android app project, icons
+.github/              workflows/android-apk.yml (cloud APK build)
 profiles/            arkies_anime.json, anime_general.json, realistic.json, mixed.json
 models/              manifest.json (generated) + weights/ + face/ (downloaded separately)
 scripts/             install_linux.sh, install_macos.sh, install_windows.ps1/.bat,
@@ -248,7 +262,8 @@ output/              jobs/<job_id>/ outputs, uploads/ (web UI)
   anime model. Use a GPU for those on long videos.
 - Face protection uses a YuNet face box mask, not a full identity-recognition model.
 - The web UI is served over HTTP without authentication; run it only on a trusted local network.
-- The web UI is a responsive web page for Android browsers, not a native Android app.
+- The Android app is a WebView wrapper for the AVEE web UI. It needs the AVEE server running
+  on a computer on the same Wi-Fi; it does not run the AI models on the phone.
 
 ## Documentation
 

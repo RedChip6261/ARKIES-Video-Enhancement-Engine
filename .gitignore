@@ -29,6 +29,13 @@ reference/
 preview/
 dist/
 
+# Android build output (build with app/android/gradlew assembleDebug)
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/local.properties
+app/last_phone_url.png
+
 # Web UI runtime state
 output/jobs_registry.json
 output/uploads/
