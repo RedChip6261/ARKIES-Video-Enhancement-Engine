@@ -23,11 +23,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # The ubuntu-latest runner already has the Android SDK and sdkmanager on PATH.
+      # The ubuntu-latest runner already has the Android SDK; use its sdkmanager directly.
       - name: Accept SDK licenses and install platform 34 + build-tools 34.0.0
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          yes | sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          export ANDROID_HOME="$SDK"
+          export ANDROID_SDK_ROOT="$SDK"
+          SDKMGR="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMGR" ]; then SDKMGR="$SDK/cmdline-tools/latest/bin/sdkmanager"; fi
+          echo "SDK=$SDK sdkmanager=$SDKMGR"
+          ls "$SDK/cmdline-tools" 2>/dev/null || true
+          yes | "$SDKMGR" --sdk_root="$SDK" --licenses > /dev/null || true
+          yes | "$SDKMGR" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
 
       - name: Build debug APK
         run: |
